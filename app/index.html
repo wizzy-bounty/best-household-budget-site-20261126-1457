@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HearthLedger — Household Budget</title>
+  <meta name="description" content="A household budget site for planning income, categories, bills, goals, debt payoff, and weekly money reviews.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary">
+      <a class="brand" href="#overview" aria-label="HearthLedger overview">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>
+          <strong>HearthLedger</strong>
+          <small>Household budget</small>
+        </span>
+      </a>
+      <div class="household-card">
+        <p class="eyebrow">November 2026</p>
+        <h2>Family of four</h2>
+        <p>Two incomes, one mortgage, school costs, and a weekly money check-in.</p>
+        <div class="mini-meter" aria-label="Budget assigned meter">
+          <span id="sidebarAssignedBar"></span>
+        </div>
+        <p class="mini-note" id="sidebarAssignedText">Budget loading…</p>
+      </div>
+      <nav class="nav-links" aria-label="Budget sections">
+        <a href="#overview" data-route-link="overview">Overview</a>
+        <a href="#planner" data-route-link="planner">Budget planner</a>
+        <a href="#calendar" data-route-link="calendar">Bills &amp; goals</a>
+        <a href="#review" data-route-link="review">Weekly review</a>
+      </nav>
+      <button class="ghost-button" id="resetBudget" type="button">Reset sample month</button>
+      <p class="sidebar-foot">Works offline from its own files. Figures are a realistic sample household month.</p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Household money, in one place</p>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+        <div class="top-actions" aria-label="Budget scenarios">
+          <button type="button" data-scenario="family" class="scenario-button is-active">Family of 4</button>
+          <button type="button" data-scenario="reset" class="scenario-button">50/30/20 reset</button>
+          <button type="button" data-scenario="tight" class="scenario-button">Tight month</button>
+        </div>
+      </header>
+
+      <section class="page is-active" id="page-overview" aria-labelledby="pageTitle"></section>
+      <section class="page" id="page-planner" aria-labelledby="pageTitle"></section>
+      <section class="page" id="page-calendar" aria-labelledby="pageTitle"></section>
+      <section class="page" id="page-review" aria-labelledby="pageTitle"></section>
+    </main>
+  </div>
+  <noscript><p class="noscript">HearthLedger needs JavaScript for its budget calculations and charts.</p></noscript>
+  <script src="data.js"></script>
+  <script src="state.js"></script>
+  <script src="charts.js"></script>
+  <script src="views.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"name":"hearthledger-household-budget","private":true,"scripts":{"build":"node main.ts"},"type":"module"}
