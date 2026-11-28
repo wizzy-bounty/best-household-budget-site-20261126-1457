@@ -1,3 +1,4 @@
+// HearthLedger: hash-routed budget app wiring BudgetState, BudgetViews, and BudgetCharts into one page.
 const BudgetApp = (() => {
   const routes = {
     overview: { title: "Overview", render: BudgetViews.overview },
